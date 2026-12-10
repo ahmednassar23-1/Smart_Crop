@@ -58,19 +58,20 @@ def dashboard_summary():
 
 @lru_cache(maxsize=1)
 def _comparison():
+    n_jobs = int(os.getenv("ML_N_JOBS", "1"))
     df = dataset(); X = df[FEATURES]; y = df[TARGET]
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42, stratify=y)
     candidates = {
       "KNN": make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5)),
       "Decision Tree": DecisionTreeClassifier(random_state=42),
-      "Random Forest": RandomForestClassifier(n_estimators=250, random_state=42, n_jobs=-1),
+      "Random Forest": RandomForestClassifier(n_estimators=250, random_state=42, n_jobs=n_jobs),
       "Gaussian Naive Bayes": GaussianNB(),
       "SVM": make_pipeline(StandardScaler(), SVC(kernel="rbf", probability=True, random_state=42)),
     }
     output=[]
     for name, estimator in candidates.items():
         estimator.fit(X_train, y_train); pred=estimator.predict(X_test)
-        cv= cross_val_score(estimator, X, y, cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=42), scoring="f1_macro", n_jobs=-1)
+        cv= cross_val_score(estimator, X, y, cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=42), scoring="f1_macro", n_jobs=n_jobs)
         output.append({"model":name,"accuracy":round(float(accuracy_score(y_test,pred)),4),
           "precision_macro":round(float(precision_score(y_test,pred,average="macro",zero_division=0)),4),
           "recall_macro":round(float(recall_score(y_test,pred,average="macro",zero_division=0)),4),

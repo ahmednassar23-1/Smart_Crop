@@ -9,6 +9,8 @@ services:
     envVars:
       - key: DISEASE_MIN_CONFIDENCE
         value: "0.55"
+      - key: ML_N_JOBS
+        value: "1"
       - key: SMARTCROP_DB_PATH
         value: /tmp/smartcrop_history.db
       - key: CORS_ORIGINS
