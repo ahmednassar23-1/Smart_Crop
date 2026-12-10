@@ -3,7 +3,19 @@ cd /d "%~dp0"
 echo [1/3] Checking Docker daemon...
 docker info >nul 2>&1
 if errorlevel 1 (
-    echo Docker Desktop is not ready yet. Please open Docker Desktop and wait until it says running, then run this script again.
+    echo Docker Desktop is not running yet. Starting Docker Desktop automatically...
+    docker desktop start --timeout 120
+    if errorlevel 1 (
+        if exist "%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe" (
+            start "" "%LOCALAPPDATA%\Programs\DockerDesktop\Docker Desktop.exe"
+        )
+        echo Waiting for Docker Desktop engine...
+        timeout /t 15 /nobreak >nul
+    )
+)
+docker info >nul 2>&1
+if errorlevel 1 (
+    echo Docker Desktop is still starting or WSL2 is not ready. Wait until the Docker whale icon stops animating, then run RUN-DOCKER.bat again.
     pause
     exit /b 1
 )
