@@ -85,14 +85,24 @@ Open http://localhost:5173.
 - **Live Web App (Vercel):** https://smart-crop-peach.vercel.app
 - **Live Backend API (Railway):** https://smartcrop-ai-backend-production.up.railway.app
 - **Interactive Swagger API Docs:** https://smartcrop-ai-backend-production.up.railway.app/docs
-- **Demo Screenshots:** Add captured UI images inside [`docs/screenshots/`](docs/screenshots/README.md):
 
-| View | Preview |
+### Demo Screenshots
+
+| Research Dashboard | Crop Recommendation |
 |---|---|
-| Research Dashboard | `docs/screenshots/01-dashboard.png` |
-| Crop Recommendation & XAI | `docs/screenshots/02-crop-recommendation.png` |
-| Plant Leaf Disease Detection | `docs/screenshots/03-disease-detection.png` |
-| Classifier Benchmark & Training Lab | `docs/screenshots/04-model-comparison.png` / `05-training-lab.png` |
+| ![Research Dashboard](docs/screenshots/Dashboard.png) | ![Crop Recommendation](docs/screenshots/Crop%20Recommendation.png) |
+
+| Crop Result & Explainability | Model Comparison |
+|---|---|
+| ![Crop Result](docs/screenshots/Result.png) | ![Model Comparison](docs/screenshots/Model%20Comparison.png) |
+
+| Disease Detection (Upload) | Disease Detection (Result) |
+|---|---|
+| ![Disease Detection Before](docs/screenshots/Disease%20Detection%20Before.png) | ![Disease Detection After](docs/screenshots/Disease%20Detection%20After.png) |
+
+| Training Lab & Evaluation | Prediction History |
+|---|---|
+| ![Evaluation](docs/screenshots/Evaluation.png) | ![Prediction History](docs/screenshots/Prediction%20History.png) |
 
 ---
 

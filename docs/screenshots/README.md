@@ -1,10 +1,12 @@
-# Demo Screenshots Guide
+# Demo Screenshots
 
-Place captured UI screenshots in this directory (`docs/screenshots/`) and reference them in the root [`README.md`](../../README.md):
+Captured screenshots of the live SmartCrop AI application:
 
-1. `01-dashboard.png` — Research Dashboard showing dataset profile & 22-crop distribution
-2. `02-crop-recommendation.png` — Crop Recommendation form, top-3 predictions, and GaussianNB explainability
-3. `03-disease-detection.png` — Plant Leaf Disease Detection with uploaded leaf image, confidence, and knowledge card
-4. `04-model-comparison.png` — 5-classifier benchmark & confusion matrix
-5. `05-training-lab.png` — Training Lab showing `8/22` crop coverage, learning curves, and per-class metrics
-6. `06-swagger-api.png` — FastAPI `/docs` interactive Swagger UI
+- `Dashboard.png` — Research Dashboard showing dataset profile & 22-crop distribution
+- `Crop Recommendation.png` — Soil & climate input form for GaussianNB crop recommendation
+- `Result.png` — Predicted crop, top-3 probabilities, and GaussianNB feature explainability
+- `Disease Detection Before.png` — Leaf image upload screen with validation & model readiness status
+- `Disease Detection After.png` — EfficientNet-B0 disease diagnosis, confidence, and agronomy knowledge card
+- `Model Comparison.png` — 5-classifier benchmark & confusion matrix
+- `Evaluation.png` — Training Lab showing 8/22 crop coverage, learning curves, and per-class test metrics
+- `Prediction History.png` — Persistent SQLite prediction log
