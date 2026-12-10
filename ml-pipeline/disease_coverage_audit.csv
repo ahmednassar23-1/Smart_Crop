@@ -1,0 +1,121 @@
+smartcrop_crop,dataset_crop_labels,condition,unique_images,qa_rows,splits_present,coverage_status
+apple,apple,bacterial spot,13,13,test; train; validation,FOUND_IN_SOURCE
+apple,apple,black rot,280,1087,test; train; validation,FOUND_IN_SOURCE
+apple,apple,cedar apple rust,47,308,test; train; validation,FOUND_IN_SOURCE
+apple,apple,early blight,20,20,test; train,FOUND_IN_SOURCE
+apple,apple,esca,2,2,train,FOUND_IN_SOURCE
+apple,apple,healthy,1601,4415,test; train; validation,FOUND_IN_SOURCE
+apple,apple,late blight,11,11,test; train,FOUND_IN_SOURCE
+apple,apple,leaf blight,4,4,test; train,FOUND_IN_SOURCE
+apple,apple,leaf spot,3,3,train; validation,FOUND_IN_SOURCE
+apple,apple,powdery mildew,28,159,test; train; validation,FOUND_IN_SOURCE
+apple,apple,rust,134,149,test; train; validation,FOUND_IN_SOURCE
+apple,apple,scab,1420,6526,test; train; validation,FOUND_IN_SOURCE
+apple,apple,septoria leaf spot,6,6,test; train,FOUND_IN_SOURCE
+apple,apple,spider mites,11,11,train; validation,FOUND_IN_SOURCE
+apple,apple,target spot,10,10,test; train; validation,FOUND_IN_SOURCE
+apple,apple,unknown,1402,1449,test; train; validation,FOUND_IN_SOURCE
+banana,,,0,0,,MISSING_FROM_THIS_SOURCE
+blackgram,,,0,0,,MISSING_FROM_THIS_SOURCE
+chickpea,,,0,0,,MISSING_FROM_THIS_SOURCE
+coconut,,,0,0,,MISSING_FROM_THIS_SOURCE
+coffee,,,0,0,,MISSING_FROM_THIS_SOURCE
+cotton,cotton,alternaria leaf spot,52,342,test; train; validation,FOUND_IN_SOURCE
+cotton,cotton,bacterial blight,165,1056,test; train; validation,FOUND_IN_SOURCE
+cotton,cotton,fusarium wilt,244,1696,test; train; validation,FOUND_IN_SOURCE
+cotton,cotton,healthy,271,919,test; train; validation,FOUND_IN_SOURCE
+cotton,cotton,herbicide growth damage,86,594,test; train; validation,FOUND_IN_SOURCE
+cotton,cotton,leaf curl,276,1923,test; train; validation,FOUND_IN_SOURCE
+cotton,cotton,leaf hopper jassids,33,227,test; train; validation,FOUND_IN_SOURCE
+cotton,cotton,leaf reddening,377,2584,test; train; validation,FOUND_IN_SOURCE
+cotton,cotton,leaf variegation,1,7,train,FOUND_IN_SOURCE
+cotton,cotton,verticillium wilt,67,465,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,anthracnose,253,1602,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,bacterial leaf spot,1,7,train,FOUND_IN_SOURCE
+grapes,grape,bacterial spot,15,15,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,black rot,1304,8128,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,downy mildew,895,6150,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,early blight,8,8,test; train,FOUND_IN_SOURCE
+grapes,grape,esca,298,313,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,esca (black measles),1186,8055,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,healthy,2022,5871,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,isariopsis leaf spot,634,4202,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,late blight,15,15,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,leaf blight,236,245,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,powdery mildew,384,2652,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,rust,1,1,test,FOUND_IN_SOURCE
+grapes,grape,septoria leaf spot,9,9,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,spider mites,6,6,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,target spot,9,9,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,unknown,1607,1682,test; train; validation,FOUND_IN_SOURCE
+grapes,grape,yellow leaf spot,109,750,test; train; validation,FOUND_IN_SOURCE
+jute,,,0,0,,MISSING_FROM_THIS_SOURCE
+kidneybeans,,,0,0,,MISSING_FROM_THIS_SOURCE
+lentil,,,0,0,,MISSING_FROM_THIS_SOURCE
+maize,corn,bacterial leaf streak,1,7,train,FOUND_IN_SOURCE
+maize,corn,bacterial spot,23,23,test; train,FOUND_IN_SOURCE
+maize,corn,black rot,3,3,train; validation,FOUND_IN_SOURCE
+maize,corn,common rust,1652,12607,test; train; validation,FOUND_IN_SOURCE
+maize,corn,early blight,9,9,test; train; validation,FOUND_IN_SOURCE
+maize,corn,esca,2,2,train,FOUND_IN_SOURCE
+maize,corn,gray leaf spot,705,4771,test; train; validation,FOUND_IN_SOURCE
+maize,corn,healthy,4685,14552,test; train; validation,FOUND_IN_SOURCE
+maize,corn,late blight,17,17,test; train; validation,FOUND_IN_SOURCE
+maize,corn,leaf blight,211,224,test; train; validation,FOUND_IN_SOURCE
+maize,corn,leaf spot,116,126,test; train; validation,FOUND_IN_SOURCE
+maize,corn,maize lethal necrosis,3032,20745,test; train; validation,FOUND_IN_SOURCE
+maize,corn,maize streak virus,2848,20236,test; train; validation,FOUND_IN_SOURCE
+maize,corn,northern leaf blight,777,4660,test; train; validation,FOUND_IN_SOURCE
+maize,corn,powdery mildew,2,2,test,FOUND_IN_SOURCE
+maize,corn,rust,257,266,test; train; validation,FOUND_IN_SOURCE
+maize,corn,septoria leaf spot,5,5,test; train; validation,FOUND_IN_SOURCE
+maize,corn,spider mites,11,11,test; train; validation,FOUND_IN_SOURCE
+maize,corn,target spot,8,8,test; train; validation,FOUND_IN_SOURCE
+maize,corn,unknown,1456,1525,test; train; validation,FOUND_IN_SOURCE
+mango,mango,anthracnose,2019,12716,test; train; validation,FOUND_IN_SOURCE
+mango,mango,bacterial canker,1022,6116,test; train; validation,FOUND_IN_SOURCE
+mango,mango,dieback,867,6054,test; train; validation,FOUND_IN_SOURCE
+mango,mango,gall midge,1550,9973,test; train; validation,FOUND_IN_SOURCE
+mango,mango,healthy,2734,8970,test; train; validation,FOUND_IN_SOURCE
+mango,mango,mango weevil,668,4622,test; train; validation,FOUND_IN_SOURCE
+mango,mango,powdery mildew,2290,15398,test; train; validation,FOUND_IN_SOURCE
+mango,mango,senescence,68,204,test; train; validation,FOUND_IN_SOURCE
+mango,mango,senescence or dry,1004,3027,test; train; validation,FOUND_IN_SOURCE
+mango,mango,sooty mold,1199,8368,test; train; validation,FOUND_IN_SOURCE
+mothbeans,,,0,0,,MISSING_FROM_THIS_SOURCE
+mungbean,,,0,0,,MISSING_FROM_THIS_SOURCE
+muskmelon,,,0,0,,MISSING_FROM_THIS_SOURCE
+orange,citrus; orange,bacterial spot,10,10,test; train; validation,FOUND_IN_SOURCE
+orange,citrus; orange,black rot,2,2,test,FOUND_IN_SOURCE
+orange,citrus; orange,early blight,9,9,test; train; validation,FOUND_IN_SOURCE
+orange,citrus; orange,esca,3,3,test; train,FOUND_IN_SOURCE
+orange,citrus; orange,healthy,4933,4933,test; train; validation,FOUND_IN_SOURCE
+orange,citrus; orange,huanglongbing,9390,42383,test; train; validation,FOUND_IN_SOURCE
+orange,citrus; orange,late blight,17,17,test; train; validation,FOUND_IN_SOURCE
+orange,citrus; orange,leaf blight,1,1,train,FOUND_IN_SOURCE
+orange,citrus; orange,leaf spot,1,1,train,FOUND_IN_SOURCE
+orange,citrus; orange,rust,1,1,train,FOUND_IN_SOURCE
+orange,citrus; orange,septoria leaf spot,17,17,test; train; validation,FOUND_IN_SOURCE
+orange,citrus; orange,spider mites,9,9,test; train; validation,FOUND_IN_SOURCE
+orange,citrus; orange,target spot,7,7,test; train; validation,FOUND_IN_SOURCE
+orange,citrus; orange,unknown,7105,13912,test; train; validation,FOUND_IN_SOURCE
+papaya,papaya,anthracnose,47,288,test; train; validation,FOUND_IN_SOURCE
+papaya,papaya,healthy,174,573,test; train; validation,FOUND_IN_SOURCE
+papaya,papaya,leaf curl virus,334,2299,test; train; validation,FOUND_IN_SOURCE
+papaya,papaya,mosaic virus,161,1113,test; train; validation,FOUND_IN_SOURCE
+papaya,papaya,ringspot virus,47,326,test; train; validation,FOUND_IN_SOURCE
+papaya,papaya,spider mites,162,1106,test; train; validation,FOUND_IN_SOURCE
+pigeonpeas,,,0,0,,MISSING_FROM_THIS_SOURCE
+pomegranate,,,0,0,,MISSING_FROM_THIS_SOURCE
+rice,rice,bacterial leaf blight,1271,8724,test; train; validation,FOUND_IN_SOURCE
+rice,rice,blast,1648,11399,test; train; validation,FOUND_IN_SOURCE
+rice,rice,brown spot,1222,9300,test; train; validation,FOUND_IN_SOURCE
+rice,rice,healthy,581,2006,test; train; validation,FOUND_IN_SOURCE
+rice,rice,hispa,1,7,train,FOUND_IN_SOURCE
+rice,rice,leaf scald,213,1375,test; train; validation,FOUND_IN_SOURCE
+rice,rice,leaffolder,39,273,test; train; validation,FOUND_IN_SOURCE
+rice,rice,narrow brown leaf spot,4,26,test; train,FOUND_IN_SOURCE
+rice,rice,sheath blight,98,724,test; train; validation,FOUND_IN_SOURCE
+rice,rice,stripes,36,252,test; train; validation,FOUND_IN_SOURCE
+rice,rice,tungro,684,4725,test; train; validation,FOUND_IN_SOURCE
+watermelon,,,0,0,,MISSING_FROM_THIS_SOURCE
