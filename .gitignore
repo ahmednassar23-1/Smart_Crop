@@ -1,0 +1,30 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment & logs
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+Thumbs.db
+
+# Local databases
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+
+# Large raw datasets, HuggingFace caches, and raw images
+# (Keep ml-pipeline/data/raw/Crop_recommendation.csv and ml-pipeline/data/plant_expert/disease_kb/)
+ml-pipeline/data/hf_cache/
+ml-pipeline/data/plant_expert/.cache/
+ml-pipeline/data/plant_expert/images/
+ml-pipeline/data/plant_expert/data/
+ml-pipeline/data/smartcrop_history.db*

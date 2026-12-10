@@ -1,0 +1,9 @@
+{
+  "include": ["ml-pipeline/scripts"],
+  "exclude": ["ml-pipeline/data", "ml-pipeline/models"],
+  "venvPath": ".",
+  "venv": ".venv",
+  "pythonVersion": "3.12",
+  "typeCheckingMode": "basic",
+  "reportMissingImports": "error"
+}

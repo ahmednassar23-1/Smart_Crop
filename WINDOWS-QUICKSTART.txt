@@ -1,0 +1,12 @@
+SMARTCROP AI — WINDOWS QUICK START
+
+Requirements: Node.js 22 LTS. pnpm 11.25.0 or Node Corepack. Internet is needed for the first dependency install.
+
+1. Extract the ZIP to a writable folder.
+2. Double-click RUN-BACKEND.bat. Wait until it says the backend is listening on port 3100. Keep that window open.
+3. Double-click RUN-FRONTEND.bat to open a second CMD window. Keep that window open too.
+4. Browse to http://localhost:3000.
+
+The frontend sends /api requests to the backend on port 3100. No database credentials are included or needed for the local demo; without a database, the API uses the bundled read-only source catalog. Press Ctrl+C in each window to stop that service.
+
+The disease image model is not trained or included. The disease screen can preview a photo locally, but will not invent a diagnosis. The optional PlantExpertVQA dataset is not included; downloading it requires multiple gigabytes and the disease workflow documentation describes the steps.
