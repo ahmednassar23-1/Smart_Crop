@@ -82,7 +82,9 @@ Open http://localhost:5173.
 
 ## Demo & Live URL
 
-- **Live Deployment URL:** *(Add your Render/Railway URL here after deploying [`render.yaml`](render.yaml))*
+- **Live Web App (Vercel):** https://smart-crop-peach.vercel.app
+- **Live Backend API (Railway):** https://smartcrop-ai-backend-production.up.railway.app
+- **Interactive Swagger API Docs:** https://smartcrop-ai-backend-production.up.railway.app/docs
 - **Demo Screenshots:** Add captured UI images inside [`docs/screenshots/`](docs/screenshots/README.md):
 
 | View | Preview |
