@@ -1,0 +1,82 @@
+:root {
+  --bg-page: #040b08;
+  --bg-surface: rgba(11, 25, 19, 0.82);
+  --bg-surface-solid: #0b1913;
+  --bg-subtle: rgba(20, 44, 34, 0.72);
+  --bg-input: rgba(7, 17, 13, 0.88);
+  --border-subtle: rgba(116, 214, 158, 0.16);
+  --border-focus: #a7f46b;
+  --border-hover: rgba(167, 244, 107, 0.42);
+
+  --accent-primary: #a7f46b;
+  --accent-primary-hover: #bef98e;
+  --accent-primary-active: #88dd49;
+  --accent-primary-tint: rgba(167, 244, 107, 0.13);
+  --accent-secondary: #3df2b4;
+
+  --accent-olive: var(--accent-primary);
+  --accent-olive-hover: var(--accent-primary-hover);
+  --accent-olive-tint: var(--accent-primary-tint);
+  --accent-olive-active: #081811;
+
+  --text-primary: #ecf7f0;
+  --text-secondary: #a4beb0;
+  --text-muted: #708d7d;
+
+  --status-healthy-bg: rgba(46, 204, 113, 0.14);
+  --status-healthy-text: #7ef2a9;
+  --status-healthy-dot: #45f09c;
+
+  --status-error-bg: rgba(235, 87, 87, 0.15);
+  --status-error-text: #ff9a8b;
+  --status-error-dot: #ff6b5b;
+
+  --status-checking-bg: rgba(246, 196, 83, 0.14);
+  --status-checking-text: #fbd374;
+  --status-checking-dot: #f6c453;
+
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Space Grotesk', 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', 'Fira Code', Menlo, Consolas, monospace;
+
+  --shadow-sm: 0 8px 28px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 18px 46px rgba(0, 0, 0, 0.5);
+  --radius-sm: 6px;
+  --radius-md: 11px;
+  --radius-lg: 18px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(ellipse at 18% -8%, rgba(28, 128, 86, 0.24), transparent 45rem),
+    radial-gradient(ellipse at 88% 12%, rgba(22, 110, 122, 0.2), transparent 42rem),
+    radial-gradient(ellipse at 50% 105%, rgba(167, 244, 107, 0.08), transparent 40rem),
+    #040b08;
+  background-attachment: fixed;
+  color: var(--text-primary);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+}
+
+button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--border-focus);
+  outline-offset: 2px;
+}
