@@ -1,0 +1,15 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.git/
+frontend/
+notebooks/
+*.log
+.env
+.env.*
+data/hf_cache/
+data/smartcrop_history.db*
+data/plant_expert/.cache/
+data/plant_expert/images/
+data/plant_expert/data/

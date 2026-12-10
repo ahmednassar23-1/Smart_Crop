@@ -1,0 +1,4 @@
+# Optional dependencies for downloading and training the plant disease model
+huggingface_hub>=0.23
+torch>=2.2
+torchvision>=0.17
