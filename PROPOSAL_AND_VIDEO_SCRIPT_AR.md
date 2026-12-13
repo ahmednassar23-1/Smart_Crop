@@ -1,100 +1,90 @@
-# Proposal ونص فيديو 5 دقائق لمشروع SmartCrop AI
+# Project Proposal & 5-Minute Video Script — SmartCrop AI
 
-## أولًا: Proposal مختصر
-
-### اسم المشروع
-
-SmartCrop AI — نظام ذكي لمساعدة المزارع في اختيار المحصول وتحليل صور أوراق النباتات.
-
-### المشكلة
-
-اختيار المحصول المناسب يحتاج إلى قراءة خصائص التربة والجو، كما أن اكتشاف أمراض النباتات من الصور قد يكون صعبًا وسريعًا في الحقول. كثير من المستخدمين لا يملكون أداة واحدة تجمع التوصية الرقمية وتحليل الصورة بطريقة واضحة.
-
-### الحل
-
-يبني SmartCrop AI واجهة سهلة تجمع بين وحدتين:
-
-1. Crop Recommendation: تدخل قيم N وP وK والحرارة والرطوبة وpH والأمطار، ثم تحصل على توصية من نموذج GaussianNB.
-2. Plant Disease Research: ترفع صورة ورقة نبات، ثم يقارنها نموذج EfficientNet-B0 بالفئات التي تعلمها، ويعرض top-3 ودرجة model score وتنبيه `needs_review` عند انخفاض الثقة.
-
-### المستخدمون المستهدفون
-
-- الطلاب والباحثون في الزراعة والذكاء الاصطناعي.
-- المزارع أو المرشد الزراعي الذي يحتاج مؤشرًا أوليًا سريعًا.
-- فرق تحليل البيانات التي تريد تجربة النماذج ومقارنة النتائج.
-
-### القيمة
-
-القيمة الأساسية هي جمع التوصية الجدولية، تحليل الصورة، شرح النتيجة، سجل التنبؤات، وإدارة السيناريوهات في تجربة واحدة. النظام يوفر مؤشرًا أوليًا قابلًا للشرح، وليس بديلًا عن الخبير الزراعي.
-
-### التقنية
-
-- React/Vite للواجهة.
-- FastAPI للـAPI.
-- scikit-learn وGaussianNB لتوصية المحاصيل.
-- PyTorch/TorchVision وEfficientNet-B0 لتصنيف الصور.
-- SQLite للسجل والسيناريوهات.
-- ملفات requirements وbatch للتشغيل على Windows.
-
-### خطة الفريق
-
-الشخص الأول مسؤول عن Backend والتكامل، الشخص الثاني عن Frontend وUX، الشخص الثالث عن Crop ML والتحليلات، الشخص الرابع عن Image Classification والبيانات، والشخص الخامس عن QA والتوثيق والعرض.
-
-### القيود
-
-نموذج التوصية مبني على dataset benchmark ولا يضمن نجاح المحصول في أرض معينة. نموذج الصور الحالي يغطي 8 محاصيل من أصل 22، ونتيجته ليست تشخيصًا مؤكدًا أو توصية علاجية.
+> **5-Minute Video Link:** `[Add your video link here]`
 
 ---
 
-# ثانيًا: نص الفيديو المقترح — 5 دقائق
+## Part 1: Short Proposal
 
-## 0:00–0:35 — المشكلة
+### Project Name
+**SmartCrop AI** — An intelligent decision-support platform to help farmers, students, and researchers choose suitable crops and analyze plant leaf images.
 
-مرحبًا، نحن فريق SmartCrop AI. المشكلة التي نعالجها هي أن اختيار المحصول المناسب وفهم حالة ورقة النبات يحتاجان إلى خبرة وبيانات متفرقة. هدفنا هو بناء أداة تعليمية وبحثية تقدم مؤشرًا سريعًا ومنظمًا للمزارع أو الباحث.
+### Problem
+Choosing the right crop requires reading multiple soil and climate factors, and identifying plant diseases from leaf photos in the field can be slow and difficult. Many users do not have a single, easy-to-use tool that brings tabular crop recommendation and leaf image analysis together clearly.
 
-## 0:35–1:10 — الحل والمستخدمون
+### Solution
+SmartCrop AI provides one clean web interface with two main modules:
+1. **Crop Recommendation:** Users enter `N`, `P`, `K`, `temperature`, `humidity`, `pH`, and `rainfall` to get a crop recommendation from a `GaussianNB` model, along with top-3 scores and feature-level explanations.
+2. **Plant Disease Research:** Users upload a plant leaf photo (`JPG`, `PNG`, `WEBP`). An `EfficientNet-B0` model classifies the image across its trained classes and shows top-3 predictions, model confidence scores, and a `needs_review` warning when confidence is low.
 
-النظام موجه للطلاب والباحثين والمزارعين والمرشدين الزراعيين. التطبيق يحتوي على توصية محصول من بيانات التربة والمناخ، ووحدة بحثية لتصنيف صور الأوراق. نوضح للمستخدم دائمًا أن النتيجة مساعدة وليست قرارًا زراعيًا نهائيًا.
+### Target Users
+- Agriculture and AI students and researchers.
+- Farmers and agricultural advisors who want a quick initial screening tool.
+- Data science teams comparing models and reviewing prediction history.
 
-## 1:10–1:55 — المعمارية
+### Value
+SmartCrop AI combines crop recommendation, leaf image analysis, explainability, prediction history, and scenario comparison in one place. It provides an explainable initial indicator—not a replacement for an agricultural specialist.
 
-اعتمدنا مسارًا رسميًا واحدًا للتسليم: React داخل `ml-pipeline/frontend` وFastAPI داخل `ml-pipeline/backend`. الواجهة ترسل الطلب إلى API. الـBackend يتحقق من المدخلات، ثم يشغل النموذج المناسب ويعيد نتيجة منظمة. توجد SQLite لحفظ سجل التنبؤات والسيناريوهات.
+### Tech Stack
+- **Frontend:** React + Vite
+- **Backend:** FastAPI (Python)
+- **Crop ML:** scikit-learn (`GaussianNB` + model comparison benchmarks)
+- **Image ML:** PyTorch / TorchVision (`EfficientNet-B0`)
+- **Database:** SQLite (prediction history and scenarios)
+- **Deployment:** Docker Compose, Vercel (Frontend), Railway (Backend)
 
-أظهروا رسمًا بسيطًا:
+### Team Plan
+- **Member 1:** Backend API, validation, SQLite history, and integration
+- **Member 2:** Frontend UI/UX, responsive views, and charts
+- **Member 3:** Crop ML pipeline, model benchmarking, and explainability
+- **Member 4:** Plant disease image classification, dataset audit, and training
+- **Member 5:** QA, Docker setup, GitHub organization, and documentation
 
+### Limitations
+- The crop recommendation model is trained on a benchmark dataset (2,200 rows) and does not guarantee field yield on a specific farm.
+- The current disease classifier covers **8 out of 22** target crops (52 classes), and its output is not a confirmed diagnosis or treatment prescription.
+
+---
+
+## Part 2: 5-Minute Video Script
+
+### 0:00–0:35 — The Problem
+Hello, we are the SmartCrop AI team. Choosing the right crop and understanding plant leaf conditions often require scattered data and expert knowledge. Our goal is to build an educational and research tool that gives farmers, students, and researchers a fast, clear starting point.
+
+### 0:35–1:10 — Solution & Target Users
+SmartCrop AI is designed for students, researchers, farmers, and agricultural advisors. The app combines soil-and-climate crop recommendation with a plant leaf image classification module. We always make it clear to the user that the result is an assistive indicator, not a final agricultural decision.
+
+### 1:10–1:55 — System Architecture
+We use one unified full-stack path: React in `ml-pipeline/frontend` and FastAPI in `ml-pipeline/backend`. The frontend sends requests to the API, the backend validates inputs, runs the appropriate ML model, and returns structured results. SQLite stores prediction history and saved scenarios.
+
+Show a simple flow diagram:
 ```text
-Browser → React → FastAPI → Model/Data → Result
+Browser -> React -> FastAPI -> ML Model / SQLite -> Result
 ```
 
-## 1:55–2:45 — توصية المحاصيل
+### 1:55–2:45 — Crop Recommendation
+In the Crop Recommendation module, the user enters 7 features: `N`, `P`, `K`, `temperature`, `humidity`, `pH`, and `rainfall`. The backend validates the ranges and runs the `GaussianNB` pipeline to return the top crop and top-3 scores across 22 crops, plus feature-level explanations. We also note that these scores are statistical indicators, not calibrated field probabilities.
 
-في وحدة Crop Recommendation يدخل المستخدم سبع خصائص: N وP وK وtemperature وhumidity وph وrainfall. يتم التحقق من البيانات، ثم يستخدم GaussianNB pipeline لإرجاع المحصول المتوقع وأفضل ثلاثة scores. لدينا 22 محصولًا في بيانات التوصية. هذه scores ليست احتمالات ميدانية معايرة ولا ضمانًا للنجاح.
+*(Show a sample crop profile, its result, and the explainability card.)*
 
-اعرضوا profile جاهزًا، ثم النتيجة وبطاقة التفسير.
+### 2:45–3:35 — Plant Disease Image Classification
+In the Disease Detection module, the user uploads a `JPG`, `PNG`, or `WEBP` leaf image. The backend checks file type and size, preprocesses the image, and runs `EfficientNet-B0`. The current model covers 52 classes across 8 of the 22 crops. The UI displays the top-3 predictions, model score, and a `needs_review` alert when confidence is low—without inventing treatments.
 
-## 2:45–3:35 — تصنيف الصور
+### 3:35–4:15 — Evaluation & Quality
+We evaluate models using **Accuracy**, **Macro-F1**, and per-class classification reports, because Accuracy alone can hide poor performance on rare classes. We also check for potential image data leakage and recommend group-level splits when plant or session IDs are available. We tested missing inputs, invalid files, and backend offline states.
 
-في وحدة Disease Detection يرفع المستخدم JPG أو PNG أو WEBP. يتم فحص النوع والحجم، ثم يطبق Backend preprocessing ويشغل EfficientNet-B0. النموذج الحالي يحتوي على 52 فئة، لكنه يغطي 8 محاصيل فقط من أصل 22. لذلك تعرض الواجهة model score وtop-3 و`needs_review` عند انخفاض الثقة، ولا تقدم علاجًا أو تشخيصًا مؤكدًا.
+### 4:15–4:45 — Value & Market Readiness
+SmartCrop AI brings recommendation, image analysis, analytics, and history into one interface. Future steps include local field data, group splits, confidence calibration, and expanding crop coverage. Today it is ready as an educational and research prototype; commercial use requires field validation and expert review.
 
-## 3:35–4:15 — التقييم والجودة
+### 4:45–5:00 — Closing
+SmartCrop AI demonstrates a complete end-to-end cycle: data, ML models, API, UI, and evaluation. Our core principle is transparency—clearly showing what the model supports, what it does not, and when to consult a specialist. Thank you.
 
-استخدمنا Accuracy وMacro-F1 وclassification report، ولم نعتمد على Accuracy وحدها لأن عدم توازن الفئات قد يخفي فشل الفئات الصغيرة. نراجع أيضًا احتمال data leakage بين الصور ونوصي بتقسيم group split عندما تتوفر هوية النبات أو المصدر. اختبرنا حالات البيانات الناقصة، Backend المتوقف، الصور غير الصالحة، والنموذج غير الجاهز.
-
-## 4:15–4:45 — القيمة والجاهزية للسوق
-
-قيمة SmartCrop AI هي الجمع بين توصية المحصول وتحليل الصورة والتحليلات والسجل في واجهة واحدة. يمكن تطويره مستقبلًا ببيانات حقلية محلية، group split، معايرة confidence، ودعم محاصيل إضافية. الاستخدام الحالي بحثي وتعليمي، وأي استخدام تجاري يحتاج تحققًا ميدانيًا ومراجعة مختصين وتراخيص البيانات.
-
-## 4:45–5:00 — الخاتمة
-
-SmartCrop AI يثبت دورة كاملة من البيانات والنموذج والـAPI والواجهة والتقييم. أهم رسالتنا العلمية هي الشفافية: نوضح ما يدعمه النموذج وما لا يدعمه، ونطلب مراجعة متخصص عندما تكون النتيجة غير مؤكدة. شكرًا لكم.
-
-## قائمة لقطات الفيديو
-
-1. شاشة Dashboard.
-2. إدخال crop profile.
-3. نتيجة top-3 والتفسير.
-4. شاشة Disease Detection.
-5. حالة model coverage 8/22.
-6. Swagger `/docs` أو رسم المعمارية.
-7. Scenario/History.
-8. README أو Model Card والقيود.
+### Video Shot List
+1. Research Dashboard screen
+2. Entering a crop profile
+3. Top-3 crop result and explainability card
+4. Disease Detection upload and result screen
+5. Model coverage status (`8/22` crops)
+6. Swagger API docs (`/docs`) or architecture diagram
+7. Scenario Lab & Prediction History
+8. `README.md` and Limitations section

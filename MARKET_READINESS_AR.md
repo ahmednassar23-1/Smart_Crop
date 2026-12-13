@@ -1,66 +1,61 @@
-# SmartCrop AI — Market Readiness
+# Market Readiness — SmartCrop AI
 
 ## 1. Value Proposition
+SmartCrop AI gives users a fast, explainable starting point for choosing crops based on soil and climate data, alongside a research module for plant leaf image classification. Its core value is bringing prediction, explainability, model benchmarking, history, and scenario comparison into one unified web experience—without claiming to replace an agricultural expert.
 
-SmartCrop AI يقدم للمستخدم مؤشرًا أوليًا قابلًا للشرح لاختيار محصول من خصائص التربة والجو، مع وحدة بحثية لتحليل صور أوراق النباتات. القيمة ليست في ادعاء التشخيص النهائي، بل في جمع البيانات والتنبؤ والشرح والسجل داخل تجربة واحدة.
+## 2. Target Users
+- **Primary users:** Agriculture and data science students, researchers, agricultural advisors, and small-scale farmers looking for an educational or initial screening tool.
+- **Scope note:** The current version is not intended to replace an agronomist or act as an automated pesticide-prescription tool.
 
-## 2. الفئة المستهدفة
+## 3. Comparison with Alternatives
 
-الفئات الأولى المناسبة هي طلاب الزراعة وعلوم البيانات، الباحثون، المرشدون الزراعيون، والمزارع الصغيرة التي تحتاج أداة تعليمية أو screening أولي. لا نوصي بتقديم النسخة الحالية كبديل لخبير أو كأداة رش مبيدات مستقلة.
-
-## 3. مقارنة مختصرة مع البدائل
-
-| البديل | ميزته | ما يقدمه SmartCrop AI |
+| Alternative | Strength | What SmartCrop AI Adds |
 |---|---|---|
-| استشارة بشرية فقط | خبرة محلية وسياق غني | سرعة وتجربة رقمية قابلة للتكرار، مع بقاء الخبير ضروريًا |
-| تطبيقات كشف الأمراض العامة | واجهة جاهزة وقواعد واسعة أحيانًا | شفافية أكبر حول الفئات والmetrics والقيود |
-| Notebook منفصل | مناسب للباحث | واجهة وAPI وسجل وسيناريوهات بدل كود متفرق |
-| جدول توصية ثابت | بسيط وسريع | إدخال منظم، top-3، explainability، ومقارنة models |
+| Human consultation only | Deep local context and experience | Fast, repeatable digital screening while keeping the expert in the loop |
+| General disease apps | Broad commercial databases | Higher transparency around supported classes, metrics, and limitations |
+| Standalone ML notebooks | Good for researchers | Full web UI, REST API, SQLite history, and scenario comparison |
+| Static crop tables | Simple and fast | Structured input validation, top-3 results, explainability, and model comparison |
 
-هذه مقارنة وظيفية عامة وليست اختبارًا تجاريًا شاملًا. قبل أي ادعاء تنافسي يجب إجراء benchmark مستقل مع منتجات محددة وإصداراتها.
+*Note: This is a general functional comparison, not a formal commercial benchmark.*
 
-## 4. نموذج الاستدامة أو العمل
+## 4. Sustainability & Business Model
+- **Academic / Open Use:** Free educational and research platform for universities and students.
+- **Institutional Tier (Future):** Customized deployments for agricultural extension centers and universities, including local datasets, reporting, user management, and field validation.
+- **Licensing Requirement:** Any commercial deployment must verify licenses for all image datasets and model weights.
 
-يمكن استخدام المشروع كمنصة تعليمية وبحثية مجانية، ثم تقديم نسخة مؤسسية للجامعات أو مراكز الإرشاد الزراعي تشمل بيانات محلية، تقارير، إدارة مستخدمين، وتقييمًا ميدانيًا. أي نموذج تجاري يجب أن يراجع تراخيص الصور والبيانات والـmodel weights.
+## 5. Development Roadmap
 
-## 5. خطة التطوير
+### Phase 1: Foundation (Completed)
+- Unified React + FastAPI architecture under `ml-pipeline/`
+- Automated smoke tests, CI workflow, Docker Compose setup, and clear documentation
 
-### المرحلة الأولى: تثبيت الأساس
+### Phase 2: Scientific Improvements
+- Enforce group-level splits (by plant/source/session) to prevent data leakage
+- Remove exact and perceptual duplicates
+- Test on independent field photos, add confidence calibration, and strengthen abstention thresholds
 
-اعتماد واجهة وBackend واحدين، إضافة اختبارات، Docker، README موحد، Model Card، وتغطية أخطاء واضحة.
+### Phase 3: Expanding Crop Coverage
+- Collect licensed, verified images for the remaining 14 crops (currently 8/22)
+- Retrain and evaluate before announcing support for any new crop
 
-### المرحلة الثانية: تحسين علمي
+### Phase 4: Limited Field Pilot
+- Run a small pilot with agricultural advisors or farms
+- Measure false positives, false negatives, response time, and usability feedback
 
-تنفيذ group split، إزالة exact/perceptual duplicates، اختبار صور حقلية مستقلة، class-wise metrics، calibration، وabstention.
+## 6. Key Risks & Mitigations
+- **Tabular limits:** Soil/climate dataset does not capture all local field conditions.
+- **Partial image coverage:** Disease classifier currently covers 8 of 22 crops.
+- **Domain shift:** Lab/curated photos may differ from real field photos.
+- **Uncalibrated scores:** Softmax scores are not calibrated probabilities; `needs_review` flags low confidence.
+- **Data leakage:** Splitting at the image level without plant/session IDs can inflate metrics.
+- **Treatment safety:** The system does not prescribe pesticides or treatments without verified agronomic review.
 
-### المرحلة الثالثة: توسيع المحاصيل
+## 7. Success Metrics
+- Reliable API and UI startup across local, Docker, and cloud environments
+- Lower `needs_review` rate without sacrificing safety
+- Improved Macro-F1 on underrepresented disease classes
+- Zero known duplicate data leakage
+- Positive usability feedback from students, researchers, or field advisors
 
-جمع مصادر موثقة للفئات والمحاصيل المفقودة، مراجعة التراخيص، ثم إعادة التدريب والتقييم. لا نعلن دعم محصول قبل وجود صور كافية وتقرير مستقل.
-
-### المرحلة الرابعة: تجربة محدودة
-
-تشغيل pilot مع مرشدين أو مزرعة، جمع feedback، وقياس false positives وfalse negatives وزمن الاستجابة وسهولة الاستخدام.
-
-## 6. المخاطر
-
-- النموذج الجدولي لا يرى كل تفاصيل الحقل.
-- نموذج الصور يغطي 8/22 فقط.
-- صور المختبر قد تختلف عن صور الحقل.
-- Softmax score ليس probability معايرًا.
-- قد يحدث data leakage إذا تم التقسيم على مستوى الصورة فقط.
-- بيانات الصور لها حقوق ومصادر يجب توثيقها.
-- لا يجب أن يولد النظام علاجًا أو اسم مبيد دون knowledge base موثق ومراجعة محلية.
-
-## 7. مؤشرات النجاح
-
-- نجاح API والواجهة في أكثر من بيئة.
-- انخفاض نسبة نتائج `needs_review` دون التضحية بالسلامة.
-- تحسن Macro-F1 للفئات الضعيفة.
-- عدم وجود duplicate leakage معروف.
-- رضا المستخدمين عن وضوح الرسائل وسهولة الاستخدام.
-- توفر سجل مصدر لكل dataset وlicense.
-- وجود feedback من خبراء أو مستخدمين ميدانيين.
-
-## 8. الحكم الحالي
-
-المشروع جاهز كـprototype تعليمي/بحثي وdemo متكامل بعد توحيد المسار. ليس جاهزًا بعد كمنتج تشخيص زراعي عام أو قرار علاجي مستقل. للوصول إلى market-ready فعليًا، يجب استكمال التحقق الميداني والبيانات المحلية والحقوق والمعايرة ودعم المحاصيل المفقودة.
+## 8. Current Readiness Verdict
+SmartCrop AI is ready as an **educational/research prototype and live end-to-end demo**. Before full commercial or clinical agronomic deployment, it requires local field validation, expanded crop coverage, group-level data splits, confidence calibration, and dataset license verification.

@@ -52,7 +52,7 @@ Stop containers:
 docker compose down
 ```
 
-See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) and [ml-pipeline/DOCKER_QUICKSTART_AR.md](ml-pipeline/DOCKER_QUICKSTART_AR.md) for Docker volume details and Render cloud deployment (`render.yaml`).
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Docker volume details and cloud deployment (`render.yaml`).
 
 ---
 
@@ -117,7 +117,7 @@ Open http://localhost:5173.
 
 ## Project Documentation
 
-### English Documentation
+### Technical & Setup Documentation
 - [System Architecture](docs/ARCHITECTURE.md)
 - [REST API Reference](docs/API.md)
 - [User Guide](docs/USER_GUIDE.md)
@@ -125,22 +125,19 @@ Open http://localhost:5173.
 - [Dataset Research & Licensing](DATASET-RESEARCH.md)
 - [Contributing & Git Workflow](CONTRIBUTING.md)
 
-### Arabic Reports & Presentation Docs
-- [Proposal & 5-Minute Video Script](PROPOSAL_AND_VIDEO_SCRIPT_AR.md)
+### Proposal, Market Readiness & Demo
+- [Project Proposal & 5-Minute Video Script](PROPOSAL_AND_VIDEO_SCRIPT_AR.md)
 - [Market Readiness Analysis](MARKET_READINESS_AR.md)
-- [Architecture, API & User Guide (AR)](ARCHITECTURE_API_USER_GUIDE_AR.md)
-- [Final Demo & Q&A Script](FINAL_DEMO_QA_AR.md)
-- [Team Roles & Full Project Report](PROJECT_TEAM_REPORT_AR.md)
-- [GitHub Submission Guide (AR)](GITHUB_SUBMISSION_GUIDE_AR.md)
+- [Final Demo & Q&A Guide](FINAL_DEMO_QA_AR.md)
 
 ---
 
 ## Team Roles
 
-| Role | Responsibility | Detailed Guide |
-|---|---|---|
-| Member 1 | Backend API & Integration (FastAPI, SQLite, Validation) | [PERSON_1_BACKEND_INTEGRATION_AR.md](PERSON_1_BACKEND_INTEGRATION_AR.md) |
-| Member 2 | Frontend & UX (React, Responsive Views, Visualizations) | [PERSON_2_FRONTEND_UX_AR.md](PERSON_2_FRONTEND_UX_AR.md) |
-| Member 3 | Crop ML & Analytics (GaussianNB, Benchmarking, XAI) | [PERSON_3_CROP_ML_ANALYTICS_AR.md](PERSON_3_CROP_ML_ANALYTICS_AR.md) |
-| Member 4 | Image Classification & Datasets (EfficientNet-B0, Coverage Audit) | [PERSON_4_IMAGE_CLASSIFICATION_AR.md](PERSON_4_IMAGE_CLASSIFICATION_AR.md) |
-| Member 5 | QA, Docker, GitHub & Documentation | [PERSON_5_QA_DOCUMENTATION_AR.md](PERSON_5_QA_DOCUMENTATION_AR.md) |
+| Role | Responsibility |
+|---|---|
+| Member 1 | Backend API & Integration (FastAPI, SQLite, Validation) |
+| Member 2 | Frontend & UX (React, Responsive Views, Visualizations) |
+| Member 3 | Crop ML & Analytics (GaussianNB, Benchmarking, XAI) |
+| Member 4 | Image Classification & Datasets (EfficientNet-B0, Coverage Audit) |
+| Member 5 | QA, Docker, GitHub & Documentation |

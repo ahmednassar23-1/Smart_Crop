@@ -1,56 +1,48 @@
-# Final Demo وQ&A — SmartCrop AI
+# Final Demo & Q&A Guide — SmartCrop AI
 
-## ترتيب العرض المقترح خلال 10 دقائق
+## Suggested 10-Minute Demo Flow
+1. **Member 5 (0:45):** Problem statement and project goal.
+2. **Member 1 (1:00):** System architecture, FastAPI backend, and `/docs`.
+3. **Member 3 (2:00):** Crop Recommendation, top-3 results, explainability, and model comparison.
+4. **Member 4 (2:00):** Plant Disease Detection, 8/22 crop coverage, and limitations.
+5. **Member 2 (1:30):** Frontend UI/UX, validation, responsive design, and history/scenarios.
+6. **Member 5 (1:30):** Testing, Docker/deployment, Market Readiness, and closing.
 
-1. الشخص الخامس: المشكلة والهدف في 45 ثانية.
-2. الشخص الأول: المعمارية وFastAPI في دقيقة.
-3. الشخص الثالث: Crop Recommendation في دقيقتين.
-4. الشخص الرابع: Image Classification والقيود في دقيقتين.
-5. الشخص الثاني: الواجهة وتجربة المستخدم في دقيقة ونصف.
-6. الشخص الخامس: الاختبارات وMarket Readiness والخاتمة في دقيقة ونصف.
+---
 
-## أسئلة متوقعة وإجابات قصيرة
+## Expected Questions & Short Answers
 
-### لماذا اخترتم GaussianNB؟
+### 1. Why did you choose GaussianNB for crop recommendation?
+It is a fast, simple, interpretable baseline for numerical features, and we benchmarked it against KNN, Decision Tree, Random Forest, and RBF SVM using 5-fold cross-validation and Macro-F1.
 
-لأنه baseline بسيط وسريع ومناسب كبداية مع خصائص رقمية، ثم قارناه مع نماذج أخرى باستخدام metrics مثل Macro-F1.
+### 2. Does the recommendation guarantee crop success?
+No. It is a statistical recommendation based on a 2,200-sample benchmark dataset. Real-world farming requires local soil testing and expert validation.
 
-### هل التوصية تضمن نجاح المحصول؟
+### 3. Does the disease model support all 22 crops?
+No. The current EfficientNet-B0 checkpoint covers **8 of the 22** target crops (52 classes). We state this limitation clearly and flag low-confidence predictions (`confidence < 0.55`) with `needs_review`.
 
-لا. هي توصية إحصائية من dataset benchmark، وتحتاج إلى بيانات محلية وخبرة زراعية للتحقق.
+### 4. Why doesn't the app prescribe chemical treatments?
+Image classification alone does not confirm the root cause or safe treatment. Prescribing treatments requires a verified local agronomy knowledge base and specialist review.
 
-### هل نموذج الصور يدعم كل المحاصيل؟
+### 5. How do you handle data leakage?
+We audit duplicates and recommend group-level splits (by plant, source, or capture session). When group IDs are missing in the source manifest, we document that explicitly as a limitation.
 
-لا. التقرير الحالي يثبت تغطية 8 من أصل 22 محصولًا، لذلك نوضح هذا القيد ونستخدم needs_review عند عدم اليقين.
+### 6. What happens if the backend stops or fails?
+The frontend shows a clear connection/error state instead of inventing or faking a prediction.
 
-### لماذا لا تعرضون علاجًا؟
+### 7. Why are there two folders (`src/` at root and `ml-pipeline/`)?
+The root `src/` and `server/` files were an earlier lightweight prototype. All active full-stack development, ML models, Docker setup, and live deployment run from `ml-pipeline/`.
 
-لأن التصنيف لا يثبت السبب أو العلاج. العلاج يحتاج knowledge base موثقة ومراجعة مختص وتراخيص محلية.
+### 8. What is the difference between Accuracy and Macro-F1?
+Accuracy measures overall correctness, while Macro-F1 gives equal weight to every class—exposing weak performance on rare classes even when overall Accuracy looks high.
 
-### كيف تمنعون data leakage؟
+### 9. What is needed to make this a full commercial product?
+Field validation, local data, coverage for the remaining 14 crops, group-level splits, probability calibration, full dataset licensing review, and expert agronomic sign-off.
 
-نراجع exact/perceptual duplicates ونوصي group split على مستوى النبات أو المصدر أو جلسة التصوير. إذا لم تتوفر معرفات كافية نذكر ذلك كقيد.
+---
 
-### ماذا يحدث إذا توقف Backend؟
-
-الواجهة تعرض حالة اتصال أو رسالة خطأ واضحة بدل نتيجة مخترعة.
-
-### لماذا يوجد مساران في المشروع؟
-
-المسار الجذري نسخة أبسط مبنية على Node/React، والمسار داخل `ml-pipeline` هو المسار المتكامل. للتسليم نعتمد الثاني ونوضح أن الأول legacy أو demo.
-
-### ما الفرق بين Accuracy وMacro-F1؟
-
-Accuracy متوسط الصحة الكلي، بينما Macro-F1 يعطي كل فئة وزنًا متساويًا ويكشف الفئات التي يفشل فيها النموذج رغم Accuracy جيدة.
-
-### ما الذي ينقص ليصبح المشروع منتجًا؟
-
-تحقق ميداني، بيانات محلية، دعم المحاصيل المفقودة، group split، معايرة الثقة، security/deployment، مراجعة خبراء، وسياسة واضحة للبيانات والعلاج.
-
-## Demo fallback إذا فشل الإنترنت أو النموذج
-
-- افتح الواجهة محليًا.
-- اعرض crop profile جاهزًا ونتيجة محفوظة أو model report.
-- افتح `/docs` إذا كان Backend يعمل.
-- اعرض تقرير 8/22 وشرح القيود.
-- لا تدّعِ أن feature غير العاملة تعمل؛ اشرح أنها blocked بسبب النموذج أو dataset.
+## Live Demo Fallback Plan (If Internet or Model Fails)
+- Run the app locally via `docker compose up` or local Python + Vite servers.
+- Demonstrate a saved crop profile, prediction history, and `disease_test_report.json` metrics.
+- Open Swagger UI at `http://localhost:8000/docs`.
+- Explain limitations transparently without claiming an unavailable feature is working.
