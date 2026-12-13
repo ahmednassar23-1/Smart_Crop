@@ -30,13 +30,10 @@ We audit duplicates and recommend group-level splits (by plant, source, or captu
 ### 6. What happens if the backend stops or fails?
 The frontend shows a clear connection/error state instead of inventing or faking a prediction.
 
-### 7. Why are there two folders (`src/` at root and `ml-pipeline/`)?
-The root `src/` and `server/` files were an earlier lightweight prototype. All active full-stack development, ML models, Docker setup, and live deployment run from `ml-pipeline/`.
-
-### 8. What is the difference between Accuracy and Macro-F1?
+### 7. What is the difference between Accuracy and Macro-F1?
 Accuracy measures overall correctness, while Macro-F1 gives equal weight to every class—exposing weak performance on rare classes even when overall Accuracy looks high.
 
-### 9. What is needed to make this a full commercial product?
+### 8. What is needed to make this a full commercial product?
 Field validation, local data, coverage for the remaining 14 crops, group-level splits, probability calibration, full dataset licensing review, and expert agronomic sign-off.
 
 ---

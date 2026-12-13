@@ -6,8 +6,7 @@ An end-to-end agricultural decision-support & ML research platform combining **s
 
 - **GitHub Repository:** https://github.com/ahmednassar23-1/Smart_Crop
 
-> **Official Full-Stack Path:** `ml-pipeline/backend` (FastAPI) + `ml-pipeline/frontend` (React/Vite).  
-> *(Note: Root `src/` and `server/` contain an earlier standalone Node/browser prototype retained for reference.)*
+> **Official Full-Stack Path:** `ml-pipeline/backend` (FastAPI) + `ml-pipeline/frontend` (React/Vite).
 
 ---
 
@@ -122,13 +121,13 @@ Open http://localhost:5173.
 - [REST API Reference](docs/API.md)
 - [User Guide](docs/USER_GUIDE.md)
 - [Docker & Cloud Deployment Guide](docs/DEPLOYMENT.md)
-- [Dataset Research & Licensing](DATASET-RESEARCH.md)
+- [Dataset Research & Licensing](docs/DATASET_RESEARCH.md)
 - [Contributing & Git Workflow](CONTRIBUTING.md)
 
 ### Proposal, Market Readiness & Demo
-- [Project Proposal & 5-Minute Video Script](PROPOSAL_AND_VIDEO_SCRIPT_AR.md)
-- [Market Readiness Analysis](MARKET_READINESS_AR.md)
-- [Final Demo & Q&A Guide](FINAL_DEMO_QA_AR.md)
+- [Project Proposal & 5-Minute Video Script](docs/PROPOSAL_AND_VIDEO_SCRIPT.md)
+- [Market Readiness Analysis](docs/MARKET_READINESS.md)
+- [Final Demo & Q&A Guide](docs/FINAL_DEMO_QA.md)
 
 ---
 
