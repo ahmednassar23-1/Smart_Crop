@@ -20,7 +20,6 @@ COPY backend ./backend
 COPY models ./models
 COPY data/raw ./data/raw
 COPY data/plant_expert/disease_kb ./data/plant_expert/disease_kb
-COPY data/plant_expert/data ./data/plant_expert/data
 
 RUN mkdir -p /app/storage
 
