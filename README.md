@@ -125,8 +125,7 @@ Open http://localhost:5173.
 - [Dataset Research & Licensing](docs/DATASET_RESEARCH.md)
 - [Contributing & Git Workflow](CONTRIBUTING.md)
 
-### Proposal, Market Readiness & Demo
-- [Project Proposal & 5-Minute Video Script](docs/PROPOSAL_AND_VIDEO_SCRIPT.md)
+### Market Readiness & Demo
 - [Market Readiness Analysis](docs/MARKET_READINESS.md)
 - [Final Demo & Q&A Guide](docs/FINAL_DEMO_QA.md)
 
