@@ -62,6 +62,24 @@ def training_status():
         except Exception:
             report = None
 
+    # Railway deployments may contain the saved report but omit the large CSV manifests.
+    # Use report counts for display while keeping dataset_ready tied to real CSV splits.
+    experiment = report.get("experiment") if isinstance(report, dict) else None
+    if isinstance(experiment, dict):
+        report_split_counts = {
+            "train": experiment.get("train_images", 0),
+            "validation": experiment.get("validation_images", 0),
+            "test": experiment.get("test_images", 0),
+        }
+        for split, image_count in report_split_counts.items():
+            if not splits[split]["available"] and image_count:
+                splits[split] = {
+                    "available": False,
+                    "images": int(image_count),
+                    "classes": int(experiment.get("class_count", 0)),
+                    "source": "training_report",
+                }
+
     coverage_source = "dataset_csv" if crops else "none"
     if not crops and report and isinstance(report.get("experiment"), dict):
         reported_crops = report["experiment"].get("supported_crops") or []

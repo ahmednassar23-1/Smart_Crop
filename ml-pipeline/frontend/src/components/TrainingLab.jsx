@@ -195,7 +195,7 @@ export default function TrainingLab() {
                 {Object.entries(data.splits || {}).map(([name, split]) => (
                   <div className="split-row" key={name}>
                     <span>{name}</span>
-                    <strong>{split.available ? split.images.toLocaleString() : 'Not found'}</strong>
+                    <strong>{split.images > 0 ? split.images.toLocaleString() : 'Not found'}</strong>
                     <small>{split.classes} classes</small>
                   </div>
                 ))}
