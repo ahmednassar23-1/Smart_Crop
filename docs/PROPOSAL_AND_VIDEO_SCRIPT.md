@@ -1,6 +1,6 @@
 # Project Proposal & 5-Minute Video Script — SmartCrop AI
 
-> **5-Minute Video Link:** `[Add your video link here]`
+> **Proposal & 5-Minute Video Link (Google Drive):** https://drive.google.com/drive/folders/15FbOXD_-X8PY-2OkW71v-H0UarJB4fwG
 
 ---
 
