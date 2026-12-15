@@ -81,7 +81,7 @@ Open http://localhost:5173.
 
 ## Demo & Live URL
 
-- **Live Web App (Vercel):** https://smart-crop-peach.vercel.app
+- **Live Web App (Vercel):** https://smart-crop-kuejtdpwz-ahmednassar98888-2759.vercel.app/
 - **Live Backend API (Railway):** https://smartcrop-ai-backend-production.up.railway.app
 - **Interactive Swagger API Docs:** https://smartcrop-ai-backend-production.up.railway.app/docs
 - **Proposal & 5-Minute Demo Video:** https://drive.google.com/drive/folders/15FbOXD_-X8PY-2OkW71v-H0UarJB4fwG
